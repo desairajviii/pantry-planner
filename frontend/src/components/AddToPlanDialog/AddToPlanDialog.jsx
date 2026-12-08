@@ -23,7 +23,8 @@ function AddToPlanDialog({ recipe, initialPlanId, onClose }) {
   const [slot, setSlot] = useState("dinner");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
-  const [savedMessage, setSavedMessage] = useState("");
+  const [saved, setSaved] = useState(null); // modified for project 4: 
+  // - show confirmation in place of form after an add
 
   // Open as a modal as soon as it appears. StrictMode runs effects twice in
   // development, and showModal() throws if the dialog is already open.
@@ -61,7 +62,6 @@ function AddToPlanDialog({ recipe, initialPlanId, onClose }) {
     event.preventDefault();
     setSaving(true);
     setError("");
-    setSavedMessage("");
     try {
       // Replace whatever is in that day and meal with this recipe
       const entries = plan.entries
@@ -77,15 +77,24 @@ function AddToPlanDialog({ recipe, initialPlanId, onClose }) {
       setPlans((current) =>
         current.map((p) => (p._id === updated._id ? updated : p)),
       );
-
-      const dayName = DAYS.find((d) => d.id === day).name;
-      const slotLabel = SLOTS.find((s) => s.id === slot).label.toLowerCase();
-      setSavedMessage(`Added to ${dayName} ${slotLabel} in "${plan.name}".`);
+      // Swap the form for the confirmation view
+      setSaved({
+        planName: updated.name, // plan name as saved
+        dayName: DAYS.find((d) => d.id === day).name, // day
+        slotLabel: SLOTS.find((s) => s.id === slot).label.toLowerCase(), // the meal
+      });
     } catch (err) {
       setError(err.message);
     } finally {
       setSaving(false);
     }
+  }
+
+  // Show the form again so the recipe can go into another day or meal
+  // Plan, day and meal keep their last values
+  function handleAddAgain() {
+    setError(""); // clear any old error
+    setSaved(null); // swap the confirmation back to the form
   }
 
   return (
@@ -96,7 +105,7 @@ function AddToPlanDialog({ recipe, initialPlanId, onClose }) {
       aria-labelledby="add-to-plan-title"
     >
       <h2 id="add-to-plan-title" className="add-to-plan_title">
-        Add “{recipe.name}” to a plan
+        {saved ? `“${recipe.name}” added` : `Add “${recipe.name}” to a plan`}
       </h2>
 
       {plans === null && !loadError && (
@@ -116,7 +125,7 @@ function AddToPlanDialog({ recipe, initialPlanId, onClose }) {
         </p>
       )}
 
-      {plan && (
+      {plan && !saved && (
         <form className="add-to-plan_form" onSubmit={handleSubmit}>
           <label htmlFor="add-plan">Plan</label>
           <select
@@ -168,11 +177,6 @@ function AddToPlanDialog({ recipe, initialPlanId, onClose }) {
               {error}
             </p>
           )}
-          {savedMessage && (
-            <p className="add-to-plan_saved" role="status">
-              {savedMessage}
-            </p>
-          )}
 
           <div className="add-to-plan_buttons">
             <button type="submit" disabled={saving}>
@@ -182,12 +186,28 @@ function AddToPlanDialog({ recipe, initialPlanId, onClose }) {
         </form>
       )}
 
+      {/* Confirmation view, shown in place of the form after an add */}
+      {saved && (
+        <>
+          {/* role="status" so screen readers announce the change */}
+          <p className="add-to-plan_saved" role="status">
+            Added to {saved.dayName} {saved.slotLabel} in “{saved.planName}”.
+          </p>
+          <div className="add-to-plan_buttons">
+            {/* autoFocus: the submit button that had focus is gone, so focus moves here */}
+            <button type="button" onClick={handleAddAgain} autoFocus>
+              Add to another meal
+            </button>
+          </div>
+        </>
+      )}
+
       <button
         type="button"
         className="add-to-plan_close"
         onClick={() => dialogRef.current.close()}
       >
-        {savedMessage ? "Done" : "Cancel"}
+        {saved ? "Done" : "Cancel"}
       </button>
     </dialog>
   );
