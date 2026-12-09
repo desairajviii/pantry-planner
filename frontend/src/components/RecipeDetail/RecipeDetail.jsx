@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import { getRecipe } from "../../api/recipes.js";
+import { plural, titleCase } from "../../utils/text.js";
+import Breadcrumbs from "../Breadcrumbs/Breadcrumbs.jsx";
 import "./RecipeDetail.css";
 
 // One recipe with its ingredients and steps
@@ -35,9 +37,12 @@ function RecipeDetail({ recipeId, onBack, onAddToPlan }) {
 
   return (
     <article className="recipe-detail">
-      <button type="button" className="recipe-detail_back" onClick={onBack}>
-        ← Back to recipes
-      </button>
+      <Breadcrumbs
+        items={[
+          { label: "All recipes", onSelect: onBack },
+          { label: recipe ? titleCase(recipe.name) : "Recipe" },
+        ]}
+      />
 
       {loading && <p className="recipe-detail_status">Loading recipe…</p>}
 
@@ -51,8 +56,9 @@ function RecipeDetail({ recipeId, onBack, onAddToPlan }) {
         <>
           <h1 className="recipe-detail_name">{recipe.name}</h1>
           <p className="recipe-detail_meta">
-            {recipe.minutes} min, {recipe.ingredients.length} ingredients,{" "}
-            {recipe.steps.length} steps
+            {recipe.minutes} min,{" "}
+            {plural(recipe.ingredients.length, "ingredient")},{" "}
+            {plural(recipe.steps.length, "step")}
           </p>
 
           {recipe.description && (

@@ -9,6 +9,7 @@ import { DAYS, SLOTS } from "../../config/mealSlots.js";
 import { addDays, formatDate, toDateInput } from "../../utils/dates.js";
 import "./MealPlanner.css";
 import ReuseSuggestions from "../ReuseSuggestions/ReuseSuggestions.jsx";
+import Breadcrumbs from "../Breadcrumbs/Breadcrumbs.jsx";
 
 // One meal plan as a weekly grid: edit the name and week, remove meals
 function MealPlanner({ planId, onBack }) {
@@ -85,9 +86,12 @@ function MealPlanner({ planId, onBack }) {
 
   return (
     <section className="meal-planner">
-      <button type="button" className="meal-planner_back" onClick={onBack}>
-        ← Back to meal plans
-      </button>
+      <Breadcrumbs
+        items={[
+          { label: "Meal plans", onSelect: onBack },
+          { label: plan?.name ?? "Meal plan" },
+        ]}
+      />
 
       {loading && <p className="meal-planner_status">Loading plan…</p>}
 
@@ -189,7 +193,7 @@ function MealPlanner({ planId, onBack }) {
           </div>
 
           <p className="meal-planner_hint">
-            To add meals, open Recipes and choose Add to plan, or pick a
+            To add meals, open All recipes and choose Add to plan, or pick a
             suggestion below.
           </p>
 

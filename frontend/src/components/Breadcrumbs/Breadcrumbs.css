@@ -1,0 +1,43 @@
+.breadcrumbs {
+  margin-bottom: 1rem;
+}
+
+.breadcrumbs_list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+}
+
+.breadcrumbs_item {
+  display: flex;
+  align-items: center;
+}
+
+.breadcrumbs_separator {
+  margin: 0 0.5rem;
+  color: #5c5c55;
+}
+
+.breadcrumbs_link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #2f5a27;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.breadcrumbs_link:focus-visible {
+  outline: 3px solid #2f5a27;
+  outline-offset: 2px;
+}
+
+.breadcrumbs_current {
+  color: #5c5c55;
+}

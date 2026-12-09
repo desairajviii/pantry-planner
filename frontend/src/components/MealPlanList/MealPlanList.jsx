@@ -134,8 +134,8 @@ function MealPlanList() {
 
       {plans?.length === 0 && (
         <p className="meal-plan-list_empty">
-          No meal plans yet. Create one above, then add recipes to it from the
-          Recipes screen.
+          No meal plans yet. Create one above, then add recipes to it from All
+          recipes.
         </p>
       )}
 

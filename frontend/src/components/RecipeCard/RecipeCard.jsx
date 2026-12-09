@@ -1,5 +1,6 @@
 import PropTypes from "prop-types";
 import "./RecipeCard.css";
+import { plural } from "../../utils/text.js";
 
 // Diet tags worth showing on the card. They're labeled "tagged" because
 // Food.com sets them and they aren't verified.
@@ -18,11 +19,6 @@ const COURSES = [
   { tag: "main-dish", label: "Main dish", icon: "🍛" },
 ];
 const OTHER_COURSE = { label: "Recipe", icon: "🍽️" };
-
-// "1 step", "7 steps"
-function plural(count, word) {
-  return `${count} ${count === 1 ? word : `${word}s`}`;
-}
 
 // One recipe. Used by the recipe browser and by pantry search.
 // - variant: "card" (default, for grids) or "row" (one recipe per line)
