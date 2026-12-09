@@ -6,6 +6,7 @@ import FilterPanel from "../FilterPanel/FilterPanel.jsx";
 import RecipeCard from "../RecipeCard/RecipeCard.jsx";
 import RecipeDetail from "../RecipeDetail/RecipeDetail.jsx";
 import "./RecipeBrowser.css";
+import QuickFilters from "../QuickFilters/QuickFilters.jsx";
 
 const EMPTY_FILTERS = { tags: [], maxMinutes: null, maxSteps: null };
 const PAGE_SIZE = 12;
@@ -138,6 +139,8 @@ function RecipeBrowser({ isLoggedIn, onLoginRequired }) {
         />
         <button type="submit">Search</button>
       </form>
+
+      <QuickFilters selected={filters} onChange={updateFilters} />
 
       <div className="recipe-browser_layout">
         <FilterPanel

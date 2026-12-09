@@ -1,0 +1,31 @@
+.quick-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 1rem;
+}
+
+.quick-filters_chip {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid #2f5a27;
+  border-radius: 999px;
+  background: #fff;
+  color: #2f5a27;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Selected: filled, plus a check mark so it doesn't rely on color alone */
+.quick-filters_chip[aria-pressed="true"] {
+  background: #2f5a27;
+  color: #fff;
+}
+
+.quick-filters_chip[aria-pressed="true"]::before {
+  content: "✓ ";
+}
+
+.quick-filters_chip:focus-visible {
+  outline: 3px solid #2f5a27;
+  outline-offset: 2px;
+}
