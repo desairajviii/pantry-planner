@@ -1,9 +1,16 @@
 import PropTypes from "prop-types";
 import "./NavBar.css";
 
-// Top bar: screen links, who's logged in, and logout.
-// It doesn't track the current screen itself; App passes it in.
-function NavBar({ views, currentView, onNavigate, username, onLogout }) {
+// Top bar: screen links, plus who's logged in and logout, or a login
+// button for guests. App passes in the current screen.
+function NavBar({
+  views,
+  currentView,
+  onNavigate,
+  username,
+  onLogin,
+  onLogout,
+}) {
   return (
     <header className="navbar">
       <span className="navbar_brand">Pantry Planner</span>
@@ -26,10 +33,23 @@ function NavBar({ views, currentView, onNavigate, username, onLogout }) {
       </nav>
 
       <div className="navbar_user">
-        <span className="navbar_username">Signed in as {username}</span>
-        <button type="button" className="navbar_logout" onClick={onLogout}>
-          Log out
-        </button>
+        {username ? (
+          <>
+            <span className="navbar_username">Signed in as {username}</span>
+            <button type="button" className="navbar_logout" onClick={onLogout}>
+              Log out
+            </button>
+          </>
+        ) : (
+          <button
+            type="button"
+            className="navbar_logout"
+            aria-current={currentView === "login" ? "page" : undefined}
+            onClick={onLogin}
+          >
+            Log in / Sign up
+          </button>
+        )}
       </div>
     </header>
   );
@@ -40,11 +60,13 @@ NavBar.propTypes = {
     PropTypes.shape({
       id: PropTypes.string.isRequired,
       label: PropTypes.string.isRequired,
+      requiresLogin: PropTypes.bool.isRequired,
     }),
   ).isRequired,
   currentView: PropTypes.string.isRequired,
   onNavigate: PropTypes.func.isRequired,
-  username: PropTypes.string.isRequired,
+  username: PropTypes.string, // missing for guests
+  onLogin: PropTypes.func.isRequired,
   onLogout: PropTypes.func.isRequired,
 };
 

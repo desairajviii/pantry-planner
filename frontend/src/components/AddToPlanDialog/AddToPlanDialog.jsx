@@ -23,7 +23,7 @@ function AddToPlanDialog({ recipe, initialPlanId, onClose }) {
   const [slot, setSlot] = useState("dinner");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
-  const [saved, setSaved] = useState(null); // modified for project 4: 
+  const [saved, setSaved] = useState(null); // modified for project 4:
   // - show confirmation in place of form after an add
 
   // Open as a modal as soon as it appears. StrictMode runs effects twice in

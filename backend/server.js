@@ -49,7 +49,6 @@ app.use(
   }),
 );
 
-
 app.use(passport.session());
 
 app.get("/api/health", (req, res) => {
@@ -66,7 +65,6 @@ app.use("/api/grocery-lists", groceryListsRouter);
 app.use("/api", (req, res) => {
   res.status(404).json({ error: "Not found" });
 });
-
 
 app.get(/^(?!\/api).*/, (req, res) => {
   res.sendFile(path.join(FRONTEND_DIST, "index.html"));

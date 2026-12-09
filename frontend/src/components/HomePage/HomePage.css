@@ -1,0 +1,44 @@
+.home {
+  max-width: 60rem;
+}
+
+.home_title {
+  margin: 0 0 0.5rem;
+}
+
+.home_intro {
+  margin: 0 0 1.5rem;
+  max-width: 40rem;
+}
+
+.home_steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home_step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid #d6d6cc;
+  border-radius: 6px;
+}
+
+.home_step-title,
+.home_step-text {
+  margin: 0;
+}
+
+.home_step-title {
+  font-size: 1.1rem;
+}
+
+.home_step-button {
+  margin-top: auto;
+  align-self: flex-start;
+}
