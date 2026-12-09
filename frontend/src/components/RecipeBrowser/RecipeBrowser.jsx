@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import PropTypes from "prop-types";
 import { getFilterGroups, getRecipes } from "../../api/recipes.js";
 import AddToPlanDialog from "../AddToPlanDialog/AddToPlanDialog.jsx";
 import FilterPanel from "../FilterPanel/FilterPanel.jsx";
@@ -16,8 +17,9 @@ function searchKey(filters, search, page) {
 }
 
 // Search, filter, and page through recipes, open one to see its details,
-// and add recipes to a meal plan
-function RecipeBrowser() {
+// and add recipes to a meal plan. Guests can browse everything; adding to
+// a plan asks them to log in first.
+function RecipeBrowser({ isLoggedIn, onLoginRequired }) {
   const [groups, setGroups] = useState([]);
   const [filters, setFilters] = useState(EMPTY_FILTERS);
   const [searchInput, setSearchInput] = useState(""); // what's typed
@@ -82,6 +84,16 @@ function RecipeBrowser() {
     setPage(1);
   }
 
+  // Meal plans belong to an account, so guests are sent to log in
+  // instead of opening a dialog that can't load their plans
+  function handleAddToPlan(recipe) {
+    if (isLoggedIn) {
+      setRecipeToAdd(recipe);
+    } else {
+      onLoginRequired();
+    }
+  }
+
   // Shown on top of either the grid or the detail view
   const dialog = recipeToAdd && (
     <AddToPlanDialog
@@ -98,7 +110,7 @@ function RecipeBrowser() {
         <RecipeDetail
           recipeId={selectedId}
           onBack={() => setSelectedId(null)}
-          onAddToPlan={setRecipeToAdd}
+          onAddToPlan={handleAddToPlan}
         />
         {dialog}
       </>
@@ -107,7 +119,7 @@ function RecipeBrowser() {
 
   return (
     <section className="recipe-browser">
-      <h1 className="recipe-browser_title">Recipes</h1>
+      <h1 className="recipe-browser_title">All recipes</h1>
 
       <form
         className="recipe-browser_search"
@@ -173,7 +185,7 @@ function RecipeBrowser() {
                 <RecipeCard
                   recipe={recipe}
                   onSelect={setSelectedId}
-                  onAddToPlan={setRecipeToAdd}
+                  onAddToPlan={handleAddToPlan}
                 />
               </li>
             ))}
@@ -208,5 +220,9 @@ function RecipeBrowser() {
   );
 }
 
-RecipeBrowser.propTypes = {};
+RecipeBrowser.propTypes = {
+  isLoggedIn: PropTypes.bool.isRequired,
+  onLoginRequired: PropTypes.func.isRequired,
+};
+
 export default RecipeBrowser;
