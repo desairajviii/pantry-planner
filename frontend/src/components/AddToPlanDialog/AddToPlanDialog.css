@@ -87,3 +87,13 @@
   text-decoration: underline;
   cursor: pointer;
 }
+
+.add-to-plan_plan-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.add-to-plan_plan-row select {
+  flex: 1;
+}
