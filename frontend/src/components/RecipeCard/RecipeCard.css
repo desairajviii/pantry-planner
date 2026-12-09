@@ -8,6 +8,52 @@
   background: #ffffff;
 }
 
+/* Course icon in a soft tile */
+.recipe-card_icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 8px;
+  background: #e8f1e4;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.recipe-card_body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+/* Row: icon on the left, details in the middle, button on the right */
+.recipe-card--row {
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+}
+
+.recipe-card--row .recipe-card_add {
+  flex-shrink: 0;
+  align-self: center;
+  margin-top: 0;
+}
+
+/* On narrow screens the row wraps, so the button moves under the details */
+@media (max-width: 36rem) {
+  .recipe-card--row {
+    flex-wrap: wrap;
+  }
+
+  .recipe-card--row .recipe-card_add {
+    margin-left: 4rem;
+  }
+}
+
 .recipe-card_name {
   margin: 0;
   font-size: 1.05rem;

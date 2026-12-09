@@ -182,11 +182,12 @@ function RecipeBrowser({ isLoggedIn, onLoginRequired }) {
             </p>
           )}
 
-          <ul className="recipe-browser_grid">
+          <ul className="recipe-browser_list">
             {recipes.map((recipe) => (
               <li key={recipe._id}>
                 <RecipeCard
                   recipe={recipe}
+                  variant="row"
                   onSelect={setSelectedId}
                   onAddToPlan={handleAddToPlan}
                 />

@@ -74,22 +74,15 @@
   font-weight: 600;
 }
 
-.recipe-browser_grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-  gap: 1rem;
+/* One recipe per row (from the usability study: a participant found a
+   grid of many cards at once hard to scan) */
+.recipe-browser_list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-/* Cards in a row stretch to the same height */
-.recipe-browser_grid > li {
-  display: flex;
-}
-
-.recipe-browser_grid > li > * {
-  flex: 1;
 }
 
 .recipe-browser_pager {
