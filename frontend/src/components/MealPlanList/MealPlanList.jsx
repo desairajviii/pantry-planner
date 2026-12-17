@@ -22,6 +22,7 @@ function MealPlanList() {
 
   // Load the plans on first view, and again whenever reloadKey changes
   useEffect(() => {
+    // I think this can be extracted out since it is being repeated in multiple places.
     let ignore = false;
     getMealPlans()
       .then((data) => {
