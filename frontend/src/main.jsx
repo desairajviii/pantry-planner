@@ -4,6 +4,7 @@ import "./index.css";
 import App from "./components/App/App.jsx";
 
 createRoot(document.getElementById("root")).render(
+  // The app is missing a favicon.
   <StrictMode>
     <App />
   </StrictMode>,

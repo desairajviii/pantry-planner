@@ -35,6 +35,7 @@ export function toPantryTerms(names) {
 export function isCovered(ingredient, pantryTerms) {
   const item = normalizeName(ingredient);
   const contains = (term) => item.includes(term);
+  // Because this is a simple match with the staple items, ingredients like "bell pepper" or "unsalted butter" will also be left out.
   return STAPLES.some(contains) || pantryTerms.some(contains);
 }
 
